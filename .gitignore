@@ -1,0 +1,21 @@
+# Dependencies & build caches
+node_modules/
+relationship-explainer/node_modules/
+relationship-explainer/build/
+relationship-explainer/.models/
+.cache/
+
+# Source PDFs (copyrighted papers/books stay local)
+*.pdf
+
+# Temporary preview & voice test files
+voice-samples/
+design-preview-frames/
+design-combined-preview.html
+*.wav
+*.log
+.DS_Store
+Thumbs.db
+
+# Optional: keep rendered MP4s ignored if too large (uncomment to exclude)
+# out/*.mp4

@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Direction Proposals — Predicting Relationship Dissolution</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400..700&family=Fraunces:ital,opsz,wght@0,9..144,500..800;1,9..144,500..700&family=IBM+Plex+Mono:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --shell-bg: #f3f1ec;
+      --shell-surface: #ffffff;
+      --shell-ink: #161616;
+      --shell-muted: #5c5c5c;
+      --shell-border: #dfdcd4;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--shell-bg);
+      color: var(--shell-ink);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Deck Chrome */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(243, 241, 236, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--shell-border);
+      padding: 16px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-kicker {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--shell-muted);
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--shell-border);
+      background: var(--shell-surface);
+      color: var(--shell-ink);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: #161616;
+    }
+
+    .tab-btn.active {
+      background: #161616;
+      color: #ffffff;
+      border-color: #161616;
+    }
+
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 36px 32px 80px;
+    }
+
+    /* Philosophy Banner */
+    .principles-bar {
+      background: var(--shell-surface);
+      border: 1px solid var(--shell-border);
+      border-radius: 16px;
+      padding: 22px 28px;
+      margin-bottom: 36px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .principle h4 {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--shell-muted);
+      margin-bottom: 4px;
+    }
+
+    .principle p {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--shell-ink);
+    }
+
+    /* Direction Panel */
+    .direction-panel {
+      display: none;
+      animation: fadeUp 0.25s ease;
+    }
+
+    .direction-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .dir-header {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 28px;
+      margin-bottom: 32px;
+      align-items: start;
+    }
+
+    .dir-badge {
+      display: inline-block;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border: 1px solid var(--shell-ink);
+      border-radius: 4px;
+      margin-bottom: 12px;
+    }
+
+    .dir-title {
+      font-size: 38px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+
+    .dir-desc {
+      font-size: 16px;
+      color: var(--shell-muted);
+      max-width: 620px;
+    }
+
+    .spec-card {
+      background: var(--shell-surface);
+      border: 1px solid var(--shell-border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .spec-row-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--shell-muted);
+      margin-bottom: 8px;
+    }
+
+    .swatches {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .swatch {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      background: #f7f6f2;
+      padding: 5px 9px;
+      border-radius: 6px;
+      border: 1px solid #e6e3db;
+    }
+
+    .swatch-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      border: 1px solid rgba(0,0,0,0.12);
+    }
+
+    .font-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .font-box {
+      padding: 10px 12px;
+      background: #f7f6f2;
+      border-radius: 8px;
+      border: 1px solid #e6e3db;
+    }
+
+    .font-box .f-role {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      text-transform: uppercase;
+      color: var(--shell-muted);
+    }
+
+    .font-box .f-name {
+      font-size: 20px;
+      line-height: 1.25;
+      margin-top: 2px;
+    }
+
+    /* Scene Grid */
+    .section-heading {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--shell-muted);
+      margin: 28px 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .frames-grid-16x9 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .frame-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .frame-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--shell-muted);
+      font-family: 'IBM Plex Mono', monospace;
+    }
+
+    .frame-16x9 {
+      aspect-ratio: 16 / 9;
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+      border: 1px solid rgba(0,0,0,0.08);
+    }
+
+    .portrait-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 12px;
+    }
+
+    .frame-9x16 {
+      aspect-ratio: 9 / 16;
+      width: 100%;
+      max-width: 310px;
+      margin: 0 auto;
+      border-radius: 18px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.11);
+      border: 1px solid rgba(0,0,0,0.09);
+    }
+
+    /* ============================================================
+       OPTION A: EDITORIAL PRINT (NEW YORKER x VOX)
+       Fonts: Instrument Serif + DM Sans
+    ============================================================ */
+    .opt-a {
+      background: #F6F2E9;
+      color: #171717;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .opt-a-paper {
+      background-image: radial-gradient(rgba(23,23,23,0.045) 1px, transparent 0);
+      background-size: 18px 18px;
+    }
+    .opt-a .serif { font-family: 'Instrument Serif', serif; font-weight: 400; }
+    .opt-a .rule { border-top: 1px solid rgba(23,23,23,0.18); }
+
+    /* ============================================================
+       OPTION B: SWISS MODERNIST (NYT UPSHOT / INTERNATIONAL STYLE)
+       Fonts: Inter Tight + IBM Plex Mono
+    ============================================================ */
+    .opt-b {
+      background: #FAFAFA;
+      color: #0E0E0E;
+      font-family: 'Inter Tight', sans-serif;
+    }
+    .opt-b .mono { font-family: 'IBM Plex Mono', monospace; }
+
+    /* ============================================================
+       OPTION C: TACTILE RISOGRAPH / MID-CENTURY ILLUSTRATED
+       Fonts: Fraunces + Plus Jakarta Sans
+    ============================================================ */
+    .opt-c {
+      background: #F3EAD8;
+      color: #1E242B;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .opt-c .display-f { font-family: 'Fraunces', serif; }
+
+    /* ============================================================
+       OPTION D: WARM CHARCOAL CINEMA (A24 x APPLE KEYNOTE)
+       Fonts: Playfair Display + Manrope
+    ============================================================ */
+    .opt-d {
+      background: #141311;
+      color: #F2EFE9;
+      font-family: 'Manrope', sans-serif;
+    }
+    .opt-d .cinema-serif { font-family: 'Playfair Display', serif; }
+
+    /* Comparison Table */
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--shell-surface);
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--shell-border);
+      font-size: 14px;
+    }
+    .compare-table th, .compare-table td {
+      padding: 16px 18px;
+      text-align: left;
+      border-bottom: 1px solid var(--shell-border);
+      vertical-align: top;
+    }
+    .compare-table th {
+      background: #f7f6f2;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--shell-muted);
+    }
+
+    .text-audit {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 28px;
+    }
+    .audit-box {
+      background: var(--shell-surface);
+      border: 1px solid var(--shell-border);
+      border-radius: 14px;
+      padding: 20px 24px;
+    }
+    .audit-box h3 {
+      font-size: 14px;
+      font-family: 'IBM Plex Mono', monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 12px;
+    }
+    .audit-box.before h3 { color: #b91c1c; }
+    .audit-box.after h3 { color: #15803d; }
+    .audit-item {
+      padding: 10px 0;
+      border-top: 1px solid #efede7;
+      font-size: 13.5px;
+    }
+    .audit-item strong { display: block; margin-bottom: 2px; }
+
+    @media (max-width: 960px) {
+      .principles-bar, .dir-header, .frames-grid-16x9, .portrait-strip, .text-audit {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-kicker">Art Direction Deck · Voice Locked: [5] Fenrir + Puck Blend</span>
+      <span class="brand-title">Predicting Nonmarital Relationship Dissolution — 4 Non-AI Design Directions</span>
+    </div>
+    <nav class="nav-tabs" id="tabs">
+      <button class="tab-btn active" data-target="opt-a">A · Editorial Print (Vox)</button>
+      <button class="tab-btn" data-target="opt-b">B · Swiss Infographic (NYT)</button>
+      <button class="tab-btn" data-target="opt-c">C · Risograph Illustrated</button>
+      <button class="tab-btn" data-target="opt-d">D · Warm Charcoal Cinema</button>
+      <button class="tab-btn" data-target="compare">Compare All &amp; Text Diet</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Core Editorial Rules Bar -->
+    <section class="principles-bar">
+      <div class="principle">
+        <h4>01 · Zero "AI Slop"</h4>
+        <p>No dark-navy neon cards, no glowing cyan/purple gradients, no SaaS dashboard boxes or pill clutter.</p>
+      </div>
+      <div class="principle">
+        <h4>02 · Max 2 Fonts</h4>
+        <p>Every direction pairs strictly 2 purposeful typefaces with unmistakable Display → Data hierarchy.</p>
+      </div>
+      <div class="principle">
+        <h4>03 · 70% Less Text</h4>
+        <p>Voiceover carries the explanation. Screens show punchy 2–6 word anchors—never multi-sentence paragraphs.</p>
+      </div>
+      <div class="principle">
+        <h4>04 · Visuals First</h4>
+        <p>Pictograms, sculpted arcs, animated Venn overlap, slope charts &amp; bespoke palette-matched art replace text.</p>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         OPTION A: EDITORIAL PRINT (NEW YORKER x VOX)
+    ================================================================== -->
+    <section id="opt-a" class="direction-panel active">
+      <div class="dir-header">
+        <div>
+          <span class="dir-badge">Option A · Recommended for Storytelling</span>
+          <h1 class="dir-title">Editorial Print &amp; Ink</h1>
+          <p class="dir-desc">
+            Inspired by <strong>Vox video essays</strong> and <strong>The New Yorker</strong>. Warm archival cream paper replaces dark tech-dashboard boxes. Thin hairline rules, high-contrast editorial serif headlines, and bespoke ink-and-paper illustrations let data breathe effortlessly.
+          </p>
+        </div>
+        <div class="spec-card">
+          <div>
+            <div class="spec-row-label">Color Palette</div>
+            <div class="swatches">
+              <div class="swatch"><span class="swatch-dot" style="background:#F6F2E9"></span>#F6F2E9 Paper</div>
+              <div class="swatch"><span class="swatch-dot" style="background:#171717"></span>#171717 Ink</div>
+              <div class="swatch"><span class="swatch-dot" style="background:#D93829"></span>#D93829 Vermilion</div>
+              <div class="swatch"><span class="swatch-dot" style="background:#1E6F5C"></span>#1E6F5C Forest</div>
+              <div class="swatch"><span class="swatch-dot" style="background:#C88A1E"></span>#C88A1E Ochre</div>
+            </div>
+          </div>
+          <div>
+            <div class="spec-row-label">Strict 2-Font Pairing</div>
+            <div class="font-pair">
+              <div class="font-box">
+                <div class="f-role">Display · Headlines</div>
+                <div class="f-name" style="font-family:'Instrument Serif',serif;font-size:26px;">Instrument Serif</div>
+              </div>
+              <div class="font-box">
+                <div class="f-role">Data · Labels</div>
+                <div class="f-name" style="font-family:'DM Sans',sans-serif;font-weight:700;">DM Sans</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-heading">
+        <span>16:9 Widescreen Keyframes (4 Scenes)</span>
+        <span>Concise Copy · Visual-First · Unboxed Layout</span>
+      </div>
+
+      <div class="frames-grid-16x9">
+        <!-- A · Scene 1 -->
+        <div class="frame-wrapper">
+          <div class="frame-caption"><span>Scene 01 · The Hook</span><span>Visual: 3-Couple Pictogram + Big Stat</span></div>
+          <div class="frame-16x9 opt-a opt-a-paper" style="padding:32px 38px;display:flex;flex-direction:column;justify-content:space-between;">
+            <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(23,23,23,0.16);padding-bottom:10px;">
+              <span style="font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#6B655D;">01 / THE STUDY</span>
+              <span style="font-size:11px;color:#6B655D;">Le et al., 2010</span>
+            </div>
+            <div style="display:grid;grid-template-columns:1.15fr 0.85fr;align-items:center;gap:20px;flex:1;">
+              <div>
+                <div class="serif" style="font-size:52px;line-height:0.96;letter-spacing:-0.01em;margin-bottom:14px;">
+                  Why couples <i style="color:#D93829;">break up.</i>
+                </div>
+                <div style="display:flex;gap:24px;margin-top:16px;padding-top:14px;border-top:1px solid rgba(23,23,23,0.15);">
+                  <div><div style="font-size:24px;font-weight:800;">137</div><div style="font-size:11px;color:#6B655D;text-transform:uppercase;letter-spacing:0.06em;">Studies</div></div>
+                  <div><div style="font-size:24px;font-weight:800;">37,761</div><div style="font-size:11px;color:#6B655D;text-transform:uppercase;letter-spacing:0.06em;">People</div></div>
+                  <div><div style="font-size:24px;font-weight:800;">33 yrs</div><div style="font-size:11px;color:#6B655D;text-transform:uppercase;letter-spacing:0.06em;">Tracked</div></div>
+                </div>
+              </div>
+              <!-- Pictogram: 1 in 3 broken -->
+              <div style="display:flex;flex-direction:column;align-items:center;gap:10px;">
+                <svg width="210" height="120" viewBox="0 0 210 120">
+                  <!-- Couple 1 (Intact) -->
+                  <g transform="translate(14,18)">
+                    <circle cx="14" cy="18" r="10" fill="#1E6F5C"/>
+                    <path d="M2,58 C2,38 26,38 26,58" fill="#1E6F5C"/>
+                    <circle cx="38" cy="18" r="10" fill="#1E6F5C" opacity="0.72"/>
+                    <path d="M26,58 C26,38 50,38 50,58" fill="#1E6F5C" opacity="0.72"/>
+                  </g>
+                  <!-- Couple 2 (Intact) -->
+                  <g transform="translate(80,18)">
+                    <circle cx="14" cy="18" r="10" fill="#1E6F5C"/>
+                    <path d="M2,58 C2,38 26,38 26,58" fill="#1E6F5C"/>
+                    <circle cx="38" cy="18" r="10" fill="#1E6F5C" opacity="0.72"/>
+                    <path d="M26,58 C26,38 50,38 50,58" fill="#1E6F5C" opacity="0.72"/>
+                  </g>
+                  <!-- Couple 3 (Split) -->
+                  <g transform="translate(146,18)">
+                    <circle cx="10" cy="18" r="10" fill="#D93829"/>
+                    <path d="M-2,58 C-2,38 22,38 22,58" fill="#D93829"/>
+                    <line x1="27" y1="6" x2="27" y2="62" stroke="#171717" stroke-width="1.5" stroke-dasharray="3 3"/>
+                    <circle cx="44" cy="18" r="10" fill="#D93829" opacity="0.55"/>
+                    <path d="M32,58 C32,38 56,38 56,58" fill="#D93829" opacity="0.55"/>
+                  </g>
+                  <text x="105" y="106" text-anchor="middle" font-family="DM Sans" font-size="13" font-weight="700" fill="#D93829">34% BROKE UP (~1 IN 3)</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- A · Scene 2 -->
+        <div class="frame-wrapper">
+          <div class="frame-caption"><span>Scene 02 · Personality Myth</span><span>Visual: Flatline Zero-Axis Plot</span></div>
+          <div class="frame-16x9 opt-a opt-a-paper" style="padding:32px 38px;display:flex;flex-direction:column;justify-content:space-between;">
+            <div style="display:flex;justify-content:space-between;border-bottom:1px solid rgba(23,23,23,0.16);padding-bottom:10px;">
+              <span style="font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#6B655D;">02 / INDIVIDUAL TRAITS</span>
+              <span style="font-size:11px;font-weight:700;color:#D93829;">MYTH BUSTED</span>
+            </div>
+            <div style="display:grid;grid-template-columns:0.9fr 1.1fr;align-items:center;gap:24px;flex:1;">
+              <div>
+                <div class="serif" style="font-size:44px;line-height:0.98;">
+                  Personality<br/><i style="color:#6B655D;">barely matters.</i>
+                </div>
+                <div style="margin-top:14px;font-size:13px;font-weight:700;color:#C88A1E;letter-spacing:0.06em;text-transform:uppercase;">
+                  Big Five ≈ 0.00
+                </div>
+              </div>
+              <!-- Editorial Lollipop Zero Plot -->
+              <svg viewBox="0 0 280 180" width="100%">
+                <line x1="130" y1="10" x2="130" y2="165" stroke="#171717" stroke-width="1.5"/>
+                <text x="130" y="177" text-anchor="middle" font-size="10" font-weight="700" fill="#6B655D">ZERO EFFECT (d = 0)</text>
+                <!-- Negligible dots hugging zero -->
+                <text x="118" y="34" text-anchor="end" font-size="11" fill="#6B655D">Extraversion</text>
+                <circle cx="128" cy="30" r="5" fill="#9E978D"/>
+                <text x="118" y="60" text-anchor="end" font-size="11" fill="#6B655D">Neuroticism</text>
+                <circle cx="132" cy="56" r="5" fill="#9E978D"/>
+                <text x="118" y="86" text-anchor="end" font-size="11" fill="#6B655D">Self-Esteem</text>
+                <circle cx="135" cy="82" r="5" fill="#9E978D"/>
+                <text x="118" y="116" text-anchor="end" font-size="11" font-weight="700" fill="#171717">Anxious</text>
+                <line x1="130" y1="112" x2="164" y2="112" stroke="#C88A1E" stroke-width="3"/>
+                <circle cx="164" cy="112" r="5.5" fill="#C88A1E"/>
+                <text x="174" y="116" font-size="10" font-weight="700" fill="#C88A1E">+0.14</text>
+                <text x="118" y="144" text-anchor="end" font-size="11" font-weight="700" fill="#171717">Avoidant</text>
+                <line x1="130" y1="140" x2="180" y2="140" stroke="#D93829" stroke-width="3"/>
+                <circle cx="180" cy="140" r="5.5" fill="#D93829"/>
+                <text x="190" y="144" font-size="10" font-weight="700" fill="#D93829">+0.21</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- A · Scene 3 -->
+        <div class="frame-wrapper">
+          <div class="frame-caption"><span>Scene 03 · Relationship Glue</span><span>Visual: Clean Editorial Bars + Overlapping Venn</span></div>
+          <div class="frame-16x9 opt-a opt-a-paper" style="padding:32px 38px;display:flex;flex-direction:column;justify-content:space-between;">
+            <div style="display:flex;justify-content:space-between;border-bottom:1px solid rgba(23,23,23,0.16);padding-bottom:10px;">
+              <span style="font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#1E6F5C;">03 / WHAT HOLDS COUPLES TOGETHER</span>
+              <span style="font-size:11px;color:#6B655D;">Cohen's d</span>
+            </div>
+            <div style="display:grid;grid-template-columns:1.25fr 0.75fr;gap:24px;align-items:center;flex:1;">
+              <div style="display:flex;flex-direction:column;gap:12px;">
+                <div class="serif" style="font-size:36px;line-height:1;margin-bottom:4px;">The bond beats <i style="color:#1E6F5C;">satisfaction.</i></div>
+                <div style="display:flex;flex-direction:column;gap:8px;font-size:12px;font-weight:600;">
+                  <div><div style="display:flex;justify-content:space-between;"><span>Positive Illusions</span><span style="color:#C88A1E;">−0.99</span></div><div style="height:8px;background:#E6E0D3;margin-top:3px;"><div style="width:98%;height:100%;background:#C88A1E;"></div></div></div>
+                  <div><div style="display:flex;justify-content:space-between;"><span>Commitment</span><span style="color:#1E6F5C;">−0.80</span></div><div style="height:8px;background:#E6E0D3;margin-top:3px;"><div style="width:80%;height:100%;background:#1E6F5C;"></div></div></div>
+                  <div><div style="display:flex;justify-content:space-between;"><span>Love</span><span style="color:#1E6F5C;">−0.77</span></div><div style="height:8px;background:#E6E0D3;margin-top:3px;"><div style="width:77%;height:100%;background:#1E6F5C;"></div></div></div>
+                  <div><div style="display:flex;justify-content:space-between;"><span>Self-Overlap (IOS)</span><span style="color:#1E6F5C;">−0.70</span></div><div style="height:8px;background:#E6E0D3;margin-top:3px;"><div style="width:70%;height:100%;background:#1E6F5C;"></div></div></div>
+                  <div><div style="display:flex;justify-content:space-between;color:#6B655D;"><span>Satisfaction</span><span>−0.52</span></div><div style="height:8px;background:#E6E0D3;margin-top:3px;"><div style="width:52%;height:100%;background:#8B847B;"></div></div></div>
+                </div>
+              </div>
+              <div style="display:flex;flex-direction:column;align-items:center;">
+                <svg viewBox="0 0 180 140" width="170">
+                  <circle cx="68" cy="66" r="46" fill="#1E6F5C" fill-opacity="0.22" stroke="#1E6F5C" stroke-width="2"/>
+                  <circle cx="112" cy="66" r="46" fill="#D93829" fill-opacity="0.20" stroke="#D93829" stroke-width="2"/>
+                  <text x="52" y="70" text-anchor="middle" font-size="11" font-weight="700" fill="#171717">SELF</text>
+                  <text x="128" y="70" text-anchor="middle" font-size="11" font-weight="700" fill="#171717">OTHER</text>
+                  <text x="90" y="132" text-anchor="middle" font-size="10" font-weight="700" letter-spacing="0.08em" fill="#6B655D">SHARED IDENTITY</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- A · Scene 4 -->
+        <div class="frame-wrapper">
+          <div class="frame-caption"><span>Scene 04 · Friends &amp; Time Curve</span><span>Visual: Minimal Constellation + Clean Slope</span></div>
+          <div class="frame-16x9 opt-a opt-a-paper" style="padding:32px 38px;display:flex;flex-direction:column;justify-content:space-between;">
+            <div style="display:flex;justify-content:space-between;border-bottom:1px solid rgba(23,23,23,0.16);padding-bottom:10px;">
+              <span style="font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#6B655D;">04 / OUTSIDE THE COUPLE</span>
+              <span style="font-size:11px;font-weight:700;color:#1E6F5C;">d = −0.50</span>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;flex:1;">
+              <div>
+                <div class="serif" style="font-size:44px;line-height:0.98;">
+                  No breakup occurs on an <i style="color:#1E6F5C;">island.</i>
+                </div>
+                <div style="margin-top:14px;font-size:13px;color:#55504A;font-weight:600;">
+                  Friends &amp; family approval rivals satisfaction.
+                </div>
+              </div>
+              <svg viewBox="0 0 210 175" width="100%">
+                <g stroke="#1E6F5C" stroke-width="1.4" stroke-dasharray="3 3" opacity="0.6">
+                  <line x1="105" y1="88" x2="105" y2="24"/><line x1="105" y1="88" x2="164" y2="54"/>
+                  <line x1="105" y1="88" x2="164" y2="122"/><line x1="105" y1="88" x2="105" y2="152"/>
+                  <line x1="105" y1="88" x2="46" y2="122"/><line x1="105" y1="88" x2="46" y2="54"/>
+                </g>
+                <circle cx="105" cy="88" r="28" fill="#F6F2E9" stroke="#171717" stroke-width="2"/>
+                <circle cx="98" cy="88" r="8" fill="#1E6F5C"/>
+                <circle cx="112" cy="88" r="8" fill="#D93829"/>
+                <circle cx="105" cy="24" r="10" fill="#1E6F5C"/>
+                <circle cx="164" cy="54" r="10" fill="#C88A1E"/>
+                <circle cx="164" cy="122" r="10" fill="#1E6F5C"/>
+                <circle cx="105" cy="152" r="10" fill="#C88A1E"/>
+                <circle cx="46" cy="122" r="10" fill="#1E6F5C"/>
+                <circle cx="46" cy="54" r="10" fill="#C88A1E"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-heading"><span>9:16 Vertical Adaptation Preview (Shorts / Reels)</span><span>Generous Breathing Room</span></div>
+      <div class="portrait-strip">
+        <div class="frame-9x16 opt-a opt-a-paper" style="padding:28px 24px;display:flex;flex-direction:column;justify-content:space-between;">
+          <div style="font-size:10px;font-weight:700;letter-spacing:0.14em;color:#6B655D;border-bottom:1px solid rgba(23,23,23,0.16);padding-bottom:8px;">01 / META-ANALYSIS</div>
+          <div>
+            <div class="serif" style="font-size:44px;line-height:0.96;">Why couples <i style="color:#D93829;">break up.</i></div>
+            <div style="margin-top:24px;text-align:center;">
+              <div style="font-size:74px;font-weight:800;line-height:1;color:#D93829;letter-spacing:-0.04em;">34%</div>
+              <div style="font-size:12px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#171717;margin-top:6px;">1 IN 3 COUPLES ENDED</div>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;border-top:1px solid rgba(23,23,23,0.16);padding-top:12px;font-size:12px;font-weight:700;">
+            <span>137 studies</span><span>37,761 people</span><span>33 yrs</span>
+          </div>
+        </div>
+
+        <div class="frame-9x16 opt-a opt-a-paper" style="padding:28px 24px;display:flex;flex-direction:column;justify-content:space-between;">
+          <div style="font-size:10px;font-weight:700;letter-spacing:0.14em;color:#1E6F5C;border-bottom:1px solid rgba(23,23,23,0.16);padding-bottom:8px;">03 / RELATIONSHIP GLUE</div>
+          <div class="serif" style="font-size:38px;line-height:0.98;">The bond beats <i style="color:#1E6F5C;">satisfaction.</i></div>
+          <svg viewBox="0 0 180 120" width="100%" style="max-height:125px;">
+            <circle cx="68" cy="60" r="42" fill="#1E6F5C" fill-opacity="0.22" stroke="#1E6F5C" stroke-width="2"/>
+            <circle cx="112" cy="60" r="42" fill="#D93829" fill-opacity="0.20" stroke="#D93829" stroke-width="2"/>
+            <text x="54" y="64" text-anchor="middle" font-size="10" font-weight="700">SELF</text>
+            <text x="126" y="64" text-anchor="middle" font-size="10" font-weight="700">OTHER</text>
+          </svg>
+          <div style="display:flex;flex-direction:column;gap:8px;font-size:11px;font-weight:700;">
+            <div><div style="display:flex;justify-content:space-between;"><span>Positive Illusions</span><span style="color:#C88A1E;">−0.99</span></div><div style="height:6px;background:#E6E0D3;margin-top:2px;"><div style="width:98%;height:100%;background:#C88A1E;"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;"><span>Commitment</span><span style="color:#1E6F5C;">−0.80</span></div><div style="height:6px;background:#E6E0D3;margin-top:2px;"><div style="width:80%;height:100%;background:#1E6F5C;"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;color:#6B655D;"><span>Satisfaction</span><span>−0.52</span></div><div style="height:6px;background:#E6E0D3;margin-top:2px;"><div style="width:52%;height:100%;background:#8B847B;"></div></div></div>
+          </div>
+        </div>
+
+        <div class="frame-9x16 opt-a opt-a-paper" style="padding:28px 24px;display:flex;flex-direction:column;justify-content:space-between;">
+          <div style="font-size:10px;font-weight:700;letter-spacing:0.14em;color:#6B655D;border-bottom:1px solid rgba(23,23,23,0.16);padding-bottom:8px;">06 / TIME DECAY</div>
+          <div class="serif" style="font-size:38px;line-height:0.98;">Time lowers <i style="color:#1E6F5C;">the odds.</i></div>
+          <svg viewBox="0 0 210 150" width="100%">
+            <line x1="26" y1="26" x2="188" y2="26" stroke="#DDD6C7" stroke-dasharray="3 3"/>
+            <line x1="26" y1="120" x2="188" y2="120" stroke="#DDD6C7" stroke-dasharray="3 3"/>
+            <polyline points="30,36 184,96" fill="none" stroke="#D93829" stroke-width="3"/>
+            <polyline points="30,52 184,114" fill="none" stroke="#1E6F5C" stroke-width="3"/>
+            <circle cx="30" cy="36" r="5" fill="#D93829"/><text x="30" y="25" font-size="11" font-weight="700" fill="#D93829">45%</text>
+            <circle cx="184" cy="114" r="5" fill="#1E6F5C"/><text x="160" y="134" font-size="11" font-weight="700" fill="#1E6F5C">26%</text>
+            <text x="30" y="144" font-size="10" fill="#6B655D">6 wks</text>
+            <text x="168" y="144" font-size="10" fill="#6B655D">3 yrs</text>
+          </svg>
+          <div style="border-top:1px solid rgba(23,23,23,0.16);padding-top:12px;font-size:12px;font-weight:700;display:flex;justify-content:space-between;">
+            <span>Commitment</span><span>Identity</span><span>Circle</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         OPTION B: SWISS MODERNIST INFOGRAPHIC (NYT UPSHOT)
+    ================================================================== -->
+    <section id="opt-b" class="direction-panel">
+      <div class="dir-header">
+        <div>
+          <span class="dir-badge">Option B · Razor-Sharp Data Journalism</span>
+          <h1 class="dir-title">Swiss Modernist Infographic</h1>
+          <p class="dir-desc">
+            Inspired by <strong>NYT Graphics</strong> &amp; <strong>International Typographic Style</strong>. Crisp gallery white, strict structural grid lines, monumental numbers, icon-array pictograms, and zero visual fluff. Every single pixel communicates empirical weight.
+          </p>
+        </div>
+        <div class="spec-card">
+          <div>
+            <div class="spec-row-label">Color Palette</div>
+            <div class="swatches">
+              <div class="swatch"><span class="swatch-dot" style="background:#FAFAFA"></span>#FAFAFA White</div>
+              <div class="swatch"><span class="swatch-dot" style="background:#0E0E0E"></span>#0E0E0E Black</div>
+              <div class="swatch"><span class="swatch-dot" style="background:#DC2626"></span>#DC2626 Signal Red</div>
+              <div class="swatch"><span class="swatch-dot" style="background:#1D4ED8"></span>#1D4ED8 Cobalt</div>
+              <div class="swatch"><span class="swatch-dot" style="background:#E5E5E0"></span>#E5E5E0 Grid</div>
+            </div>
+          </div>
+          <div>
+            <div class="spec-row-label">Strict 2-Font Pairing</div>
+            <div class="font-pair">
+              <div class="font-box">
+                <div class="f-role">Display · Headlines</div>
+                <div class="f-name" style="font-family:'Inter Tight',sans-serif;font-weight:800;">Inter Tight</div>
+              </div>
+              <div class="font-box">
+                <div class="f-role">Numbers · Axes</div>
+                <div class="f-name" style="font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:17px;">IBM Plex Mono</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-heading"><span>16:9 Widescreen Keyframes</span><span>Strict Grid · Monumental Numerals · Zero Fluff</span></div>
+      <div class="frames-grid-16x9">
+        <!-- B · Scene 1 -->
+        <div class="frame-wrapper">
+          <div class="frame-caption"><span>Scene 01 · The Scale</span><span>Visual: 100-Dot Breakup Matrix</span></div>
+          <div class="frame-16x9 opt-b" style="display:grid;grid-template-columns:1.15fr 0.85fr;">
+            <div style="padding:30px 34px;border-right:1px solid #E5E5E0;display:flex;flex-direction:column;justify-content:space-between;">
+              <div class="mono" style="font-size:11px;font-weight:600;color:#666;">01 // META-ANALYSIS · 1973–2006</div>
+              <div style="font-size:50px;font-weight:900;line-height:0.95;letter-spacing:-0.03em;">
+                WHAT<br/>PREDICTS A<br/><span style="color:#DC2626;">BREAKUP?</span>
+              </div>
+              <div class="mono" style="display:flex;gap:18px;font-size:12px;font-weight:600;border-top:2px solid #0E0E0E;padding-top:10px;">
+                <span>137 STUDIES</span><span>37,761 N</span><span>33 YRS</span>
+              </div>
+            </div>
+            <div style="padding:26px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;background:#F3F3EF;">
+              <!-- 10x10 dot matrix: 34 red, 66 black -->
+              <svg viewBox="0 0 180 180" width="168">
+                <g id="swiss-dots"></g>
+              </svg>
+              <div class="mono" style="font-size:13px;font-weight:700;color:#DC2626;">34 / 100 ENDED</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- B · Scene 2 -->
+        <div class="frame-wrapper">
+          <div class="frame-caption"><span>Scene 02 · Personality Myth</span><span>Visual: Bold Split Verdict + Effect Strip</span></div>
+          <div class="frame-16x9 opt-b" style="padding:30px 34px;display:flex;flex-direction:column;justify-content:space-between;">
+            <div class="mono" style="font-size:11px;font-weight:600;color:#666;border-bottom:2px solid #0E0E0E;padding-bottom:8px;display:flex;justify-content:space-between;">
+              <span>02 // INDIVIDUAL TRAITS</span><span>COHEN'S d</span>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;flex:1;">
+              <div>
+                <div style="font-size:84px;font-weight:900;line-height:0.88;letter-spacing:-0.04em;">0.01</div>
+                <div style="font-size:22px;font-weight:800;margin-top:8px;">PERSONALITY EFFECT</div>
+                <div class="mono" style="font-size:11px;color:#666;margin-top:4px;">BIG FIVE + SELF-ESTEEM</div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:12px;border-left:1px solid #E5E5E0;padding-left:20px;">
+                <div class="mono" style="font-size:11px;color:#1D4ED8;font-weight:700;">SMALL EFFECTS ONLY</div>
+                <div><div style="display:flex;justify-content:space-between;font-weight:700;font-size:14px;"><span>Avoidant</span><span class="mono" style="color:#DC2626;">+0.21</span></div><div style="height:6px;background:#E5E5E0;margin-top:4px;"><div style="width:21%;height:100%;background:#DC2626;"></div></div></div>
+                <div><div style="display:flex;justify-content:space-between;font-weight:700;font-size:14px;"><span>Anxious</span><span class="mono" style="color:#DC2626;">+0.14</span></div><div style="height:6px;background:#E5E5E0;margin-top:4px;"><div style="width:14%;height:100%;background:#DC2626;"></div></div></div>
+                <div><div style="display:flex;justify-content:space-between;font-weight:700;font-size:14px;color:#888;"><span>Neuroticism</span><span class="mono">+0.01</span></div><div style="height:6px;background:#E5E5E0;margin-top:4px;"><div style="width:2%;height:100%;background:#0E0E0E;"></div></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- B · Scene 3 -->
+        <div class="frame-wrapper">
+          <div class="frame-caption"><span>Scene 03 · Diverging Force Chart</span><span>Visual: Stay (Cobalt) vs Leave (Red)</span></div>
+          <div class="frame-16x9 opt-b" style="padding:28px 34px;display:flex;flex-direction:column;justify-content:space-between;">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid #0E0E0E;padding-bottom:8px;">
+              <span style="font-size:24px;font-weight:900;letter-spacing:-0.02em;">THE FORCES OF STAYING VS. LEAVING</span>
+              <span class="mono" style="font-size:11px;color:#666;">EFFECT SIZE d</span>
+            </div>
+            <svg viewBox="0 0 460 190" width="100%" style="flex:1;">
+              <line x1="230" y1="8" x2="230" y2="180" stroke="#0E0E0E" stroke-width="2"/>
+              <text x="115" y="18" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" font-weight="700" fill="#1D4ED8">← PROTECTS (−d)</text>
+              <text x="345" y="18" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" font-weight="700" fill="#DC2626">RISK (+d) →</text>
+              <!-- Protective left bars -->
+              <rect x="40" y="34" width="190" height="18" fill="#1D4ED8"/>
+              <text x="48" y="47" font-family="Inter Tight" font-size="11" font-weight="700" fill="#FFF">POSITIVE ILLUSIONS</text>
+              <text x="34" y="47" text-anchor="end" font-family="IBM Plex Mono" font-size="10" font-weight="700" fill="#1D4ED8">−.99</text>
+
+              <rect x="76" y="62" width="154" height="18" fill="#1D4ED8"/>
+              <text x="84" y="75" font-family="Inter Tight" font-size="11" font-weight="700" fill="#FFF">COMMITMENT</text>
+              <text x="70" y="75" text-anchor="end" font-family="IBM Plex Mono" font-size="10" font-weight="700" fill="#1D4ED8">−.80</text>
+
+              <rect x="96" y="90" width="134" height="18" fill="#1D4ED8" opacity="0.82"/>
+              <text x="104" y="103" font-family="Inter Tight" font-size="11" font-weight="700" fill="#FFF">SELF-OVERLAP</text>
+              <text x="90" y="103" text-anchor="end" font-family="IBM Plex Mono" font-size="10" font-weight="700" fill="#1D4ED8">−.70</text>
+
+              <rect x="130" y="118" width="100" height="18" fill="#64748B"/>
+              <text x="138" y="131" font-family="Inter Tight" font-size="11" font-weight="700" fill="#FFF">SATISFACTION</text>
+              <text x="124" y="131" text-anchor="end" font-family="IBM Plex Mono" font-size="10" font-weight="700" fill="#64748B">−.52</text>
+
+              <rect x="134" y="146" width="96" height="18" fill="#0E0E0E"/>
+              <text x="142" y="159" font-family="Inter Tight" font-size="11" font-weight="700" fill="#FFF">FRIENDS</text>
+              <text x="128" y="159" text-anchor="end" font-family="IBM Plex Mono" font-size="10" font-weight="700" fill="#0E0E0E">−.50</text>
+
+              <!-- Risk right bars -->
+              <rect x="230" y="48" width="128" height="20" fill="#DC2626"/>
+              <text x="238" y="62" font-family="Inter Tight" font-size="11" font-weight="700" fill="#FFF">AMBIVALENCE</text>
+              <text x="364" y="62" font-family="IBM Plex Mono" font-size="10" font-weight="700" fill="#DC2626">+.67</text>
+
+              <rect x="230" y="82" width="110" height="20" fill="#DC2626" opacity="0.84"/>
+              <text x="238" y="96" font-family="Inter Tight" font-size="11" font-weight="700" fill="#FFF">ALTERNATIVES</text>
+              <text x="346" y="96" font-family="IBM Plex Mono" font-size="10" font-weight="700" fill="#DC2626">+.57</text>
+
+              <rect x="230" y="116" width="32" height="20" fill="#94A3B8"/>
+              <text x="268" y="130" font-family="Inter Tight" font-size="11" font-weight="700" fill="#555">CONFLICT (+.16)</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- B · Scene 4 -->
+        <div class="frame-wrapper">
+          <div class="frame-caption"><span>Scene 04 · Gender &amp; Formula</span><span>Visual: Clean Swiss 2-Column Index</span></div>
+          <div class="frame-16x9 opt-b" style="display:grid;grid-template-columns:1fr 1fr;">
+            <div style="padding:28px 30px;background:#0E0E0E;color:#FAFAFA;display:flex;flex-direction:column;justify-content:space-between;">
+              <div class="mono" style="font-size:10px;color:#999;">STRONGER FOR WOMEN</div>
+              <div style="font-size:32px;font-weight:900;line-height:1.15;">
+                SELF-DISCLOSURE<br/>
+                CLOSENESS<br/>
+                <span style="color:#60A5FA;">FRIENDS &amp; FAMILY</span>
+              </div>
+              <div class="mono" style="font-size:11px;color:#60A5FA;">|β| = 0.49 – 0.81</div>
+            </div>
+            <div style="padding:28px 30px;background:#FAFAFA;color:#0E0E0E;display:flex;flex-direction:column;justify-content:space-between;">
+              <div class="mono" style="font-size:10px;color:#666;">STRONGER FOR MEN</div>
+              <div style="font-size:32px;font-weight:900;line-height:1.15;">
+                ADJUSTMENT<br/>
+                AMBIVALENCE<br/>
+                <span style="color:#DC2626;">SATISFACTION</span>
+              </div>
+              <div class="mono" style="font-size:11px;color:#DC2626;">|β| = 0.35 – 0.72</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         OPTION C: TACTILE RISOGRAPH / MID-CENTURY ILLUSTRATED
+    ================================================================== -->
+    <section id="opt-c" class="direction-panel">
+      <div class="dir-header">
+        <div>
+          <span class="dir-badge">Option C · Warm, Playful &amp; Memorable</span>
+          <h1 class="dir-title">Mid-Century Risograph</h1>
+          <p class="dir-desc">
+            Warm sandstone paper meets tactile mid-century geometric illustration (inspired by <strong>TED-Ed</strong> &amp; <strong>Risograph printmaking</strong>). Friendly expressive shapes, chunky organic display type, and playful visual metaphors (rose-tinted glasses, orbiting circles) make psychology feel human and approachable.
+          </p>
+        </div>
+        <div class="spec-card">
+          <div>
+            <div class="spec-row-label">Color Palette</div>
+            <div class="swatches">
+              <div class="swatch"><span class="swatch-dot" style="background:#F3EAD8"></span>#F3EAD8 Sandstone</div>
+              <div class="swatch"><span class="swatch-dot" style="background:#1E242B"></span>#1E242B Ink</div>
+              <div class="swatch"><span class="swatch-dot" style="background:#E05A47"></span>#E05A47 Terracotta</div>
+              <div class="swatch"><span class="swatch-dot" style="background:#2A8C82"></span>#2A8C82 Retro Teal</div>
+              <div class="swatch"><span class="swatch-dot" style="background:#E8A838"></span>#E8A838 Marigold</div>
+            </div>
+          </div>
+          <div>
+            <div class="spec-row-label">Strict 2-Font Pairing</div>
+            <div class="font-pair">
+              <div class="font-box">
+                <div class="f-role">Display · Headlines</div>
+                <div class="f-name" style="font-family:'Fraunces',serif;font-weight:700;">Fraunces</div>
+              </div>
+              <div class="font-box">
+                <div class="f-role">Data · Labels</div>
+                <div class="f-name" style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;">Plus Jakarta</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-heading"><span>16:9 Widescreen Keyframes</span><span>Playful Metaphors · Warm Print Colors</span></div>
+      <div class="frames-grid-16x9">
+        <!-- C · Scene 1 -->
+        <div class="frame-wrapper">
+          <div class="frame-caption"><span>Scene 01 · Hook</span><span>Visual: Illustrated Heart Split Gauge</span></div>
+          <div class="frame-16x9 opt-c" style="padding:32px 36px;display:grid;grid-template-columns:1.1fr 0.9fr;align-items:center;gap:20px;">
+            <div>
+              <div style="font-size:11px;font-weight:800;letter-spacing:0.12em;color:#2A8C82;text-transform:uppercase;margin-bottom:8px;">33 YEARS · 37,761 PEOPLE</div>
+              <div class="display-f" style="font-size:44px;font-weight:700;line-height:1.02;letter-spacing:-0.02em;">
+                What makes love <span style="color:#E05A47;font-style:italic;">last?</span>
+              </div>
+              <div style="margin-top:18px;display:inline-flex;align-items:baseline;gap:10px;background:#1E242B;color:#F3EAD8;padding:10px 18px;border-radius:14px;">
+                <span class="display-f" style="font-size:32px;font-weight:700;color:#E8A838;">34%</span>
+                <span style="font-size:13px;font-weight:600;">ended in breakup</span>
+              </div>
+            </div>
+            <!-- Mid-century geometric couple + heart -->
+            <svg viewBox="0 0 210 190" width="100%">
+              <circle cx="105" cy="95" r="76" fill="#E8A838" opacity="0.22"/>
+              <path d="M40,165 C40,122 86,122 86,165 Z" fill="#2A8C82"/>
+              <circle cx="63" cy="98" r="21" fill="#1E242B"/>
+              <path d="M124,165 C124,122 170,122 170,165 Z" fill="#E05A47"/>
+              <circle cx="147" cy="98" r="21" fill="#1E242B"/>
+              <!-- Geometric heart -->
+              <path d="M105,82 C105,68 86,66 86,79 C86,92 105,103 105,103 C105,103 124,92 124,79 C124,66 105,68 105,82 Z" fill="#E05A47"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- C · Scene 2 -->
+        <div class="frame-wrapper">
+          <div class="frame-caption"><span>Scene 02 · Rose-Colored Glasses</span><span>Visual: Bespoke Illustrated Glasses Metaphor</span></div>
+          <div class="frame-16x9 opt-c" style="padding:32px 36px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;">
+            <div style="font-size:11px;font-weight:800;letter-spacing:0.14em;color:#E05A47;text-transform:uppercase;">#1 STRONGEST SHIELD (d = −0.99)</div>
+            <!-- Mid-century Rose-Colored Glasses SVG -->
+            <svg viewBox="0 0 280 110" width="240">
+              <circle cx="82" cy="58" r="40" fill="#E05A47" fill-opacity="0.34" stroke="#1E242B" stroke-width="5"/>
+              <circle cx="198" cy="58" r="40" fill="#E05A47" fill-opacity="0.34" stroke="#1E242B" stroke-width="5"/>
+              <path d="M122,56 Q140,42 158,56" fill="none" stroke="#1E242B" stroke-width="5" stroke-linecap="round"/>
+              <path d="M62,42 Q72,32 88,36" fill="none" stroke="#F3EAD8" stroke-width="4" stroke-linecap="round"/>
+              <path d="M178,42 Q188,32 204,36" fill="none" stroke="#F3EAD8" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+            <div>
+              <div class="display-f" style="font-size:38px;font-weight:700;line-height:1;">Positive Illusions</div>
+              <div style="font-size:14px;font-weight:600;color:#555B63;margin-top:4px;">Seeing your partner slightly better than reality.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- C · Scene 3 -->
+        <div class="frame-wrapper">
+          <div class="frame-caption"><span>Scene 03 · Breakup Forces</span><span>Visual: Chunky Risograph Balance Scale</span></div>
+          <div class="frame-16x9 opt-c" style="padding:28px 36px;display:flex;flex-direction:column;justify-content:space-between;">
+            <div class="display-f" style="font-size:34px;font-weight:700;line-height:1.05;">
+              <span style="color:#E05A47;">Doubt</span> outweighs everyday fights.
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;align-items:end;height:150px;">
+              <div style="display:flex;flex-direction:column;align-items:center;gap:6px;">
+                <div style="font-weight:800;font-size:16px;color:#E05A47;">+0.67</div>
+                <div style="width:100%;height:105px;background:#E05A47;border-radius:14px 14px 4px 4px;"></div>
+                <div style="font-weight:700;font-size:13px;">Ambivalence</div>
+              </div>
+              <div style="display:flex;flex-direction:column;align-items:center;gap:6px;">
+                <div style="font-weight:800;font-size:16px;color:#E8A838;">+0.57</div>
+                <div style="width:100%;height:88px;background:#E8A838;border-radius:14px 14px 4px 4px;"></div>
+                <div style="font-weight:700;font-size:13px;">Alternatives</div>
+              </div>
+              <div style="display:flex;flex-direction:column;align-items:center;gap:6px;">
+                <div style="font-weight:800;font-size:16px;color:#7C8288;">+0.16</div>
+                <div style="width:100%;height:26px;background:#B7B2A6;border-radius:10px 10px 4px 4px;"></div>
+                <div style="font-weight:700;font-size:13px;color:#666;">Conflict</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- C · Scene 4 -->
+        <div class="frame-wrapper">
+          <div class="frame-caption"><span>Scene 04 · Three Pillars Closing</span><span>Visual: Warm Mid-Century Trio</span></div>
+          <div class="frame-16x9 opt-c" style="padding:30px 36px;display:flex;flex-direction:column;justify-content:space-between;">
+            <div class="display-f" style="font-size:36px;font-weight:700;line-height:1.05;">What endures.</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;">
+              <div style="background:#2A8C82;color:#F3EAD8;padding:18px;border-radius:18px;">
+                <div style="font-size:28px;font-weight:800;">−0.80</div>
+                <div class="display-f" style="font-size:20px;margin-top:6px;">Commitment</div>
+              </div>
+              <div style="background:#E8A838;color:#1E242B;padding:18px;border-radius:18px;">
+                <div style="font-size:28px;font-weight:800;">−0.70</div>
+                <div class="display-f" style="font-size:20px;margin-top:6px;">Shared Self</div>
+              </div>
+              <div style="background:#E05A47;color:#F3EAD8;padding:18px;border-radius:18px;">
+                <div style="font-size:28px;font-weight:800;">−0.50</div>
+                <div class="display-f" style="font-size:20px;margin-top:6px;">Your Circle</div>
+              </div>
+            </div>
+            <div style="font-size:11px;font-weight:700;color:#6E685F;">Le, Dove, Agnew, Korn &amp; Mutso (2010) · Personal Relationships</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         OPTION D: WARM CHARCOAL CINEMA (A24 x APPLE KEYNOTE)
+    ================================================================== -->
+    <section id="opt-d" class="direction-panel">
+      <div class="dir-header">
+        <div>
+          <span class="dir-badge">Option D · Quiet Dark Luxury (Zero Neon)</span>
+          <h1 class="dir-title">Warm Charcoal Cinema</h1>
+          <p class="dir-desc">
+            If you prefer a dark canvas—<strong>without any AI purple/cyan SaaS vibes</strong>. Matte warm charcoal (`#141311`), alabaster serif titles, desaturated champagne gold &amp; terracotta accents, zero boxed cards, and calm A24/Keynote single-focus compositions.
+          </p>
+        </div>
+        <div class="spec-card">
+          <div>
+            <div class="spec-row-label">Color Palette</div>
+            <div class="swatches">
+              <div class="swatch"><span class="swatch-dot" style="background:#141311"></span>#141311 Charcoal</div>
+              <div class="swatch"><span class="swatch-dot" style="background:#F2EFE9"></span>#F2EFE9 Alabaster</div>
+              <div class="swatch"><span class="swatch-dot" style="background:#D4AF6A"></span>#D4AF6A Champagne</div>
+              <div class="swatch"><span class="swatch-dot" style="background:#D66853"></span>#D66853 Clay</div>
+              <div class="swatch"><span class="swatch-dot" style="background:#7CA982"></span>#7CA982 Sage</div>
+            </div>
+          </div>
+          <div>
+            <div class="spec-row-label">Strict 2-Font Pairing</div>
+            <div class="font-pair">
+              <div class="font-box">
+                <div class="f-role">Display · Headlines</div>
+                <div class="f-name" style="font-family:'Playfair Display',serif;font-weight:700;">Playfair Display</div>
+              </div>
+              <div class="font-box">
+                <div class="f-role">Data · Labels</div>
+                <div class="f-name" style="font-family:'Manrope',sans-serif;font-weight:700;">Manrope</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-heading"><span>16:9 Widescreen Keyframes</span><span>No Boxes · One Focal Visual Per Beat</span></div>
+      <div class="frames-grid-16x9">
+        <!-- D · Scene 1 -->
+        <div class="frame-wrapper">
+          <div class="frame-caption"><span>Scene 01 · Cinematic Hero</span><span>Visual: Sculpted Gold Arc + Minimal Title</span></div>
+          <div class="frame-16x9 opt-d" style="padding:34px 40px;display:flex;flex-direction:column;justify-content:space-between;">
+            <div style="font-size:11px;letter-spacing:0.18em;color:#8E887E;text-transform:uppercase;">37,761 PEOPLE · 33 YEARS</div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:24px;">
+              <div class="cinema-serif" style="font-size:46px;line-height:1.04;">
+                One in three<br/><i style="color:#D66853;">didn't last.</i>
+              </div>
+              <svg width="140" height="140" viewBox="0 0 140 140">
+                <circle cx="70" cy="70" r="54" fill="none" stroke="rgba(242,239,233,0.12)" stroke-width="6"/>
+                <circle cx="70" cy="70" r="54" fill="none" stroke="#D66853" stroke-width="6" stroke-dasharray="115 340" stroke-linecap="round" transform="rotate(-90 70 70)"/>
+                <text x="70" y="77" text-anchor="middle" font-family="Manrope" font-size="26" font-weight="700" fill="#F2EFE9">34%</text>
+              </svg>
+            </div>
+            <div style="font-size:11px;color:#8E887E;letter-spacing:0.06em;">137 longitudinal studies · Le et al., 2010</div>
+          </div>
+        </div>
+
+        <!-- D · Scene 2 -->
+        <div class="frame-wrapper">
+          <div class="frame-caption"><span>Scene 02 · Personality Flatline</span><span>Visual: Minimal Horizon Line</span></div>
+          <div class="frame-16x9 opt-d" style="padding:34px 40px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;">
+            <div style="font-size:11px;letter-spacing:0.18em;color:#8E887E;text-transform:uppercase;">INDIVIDUAL PERSONALITY</div>
+            <div class="cinema-serif" style="font-size:44px;line-height:1.06;">
+              Who you are <i style="color:#D4AF6A;">barely predicts it.</i>
+            </div>
+            <svg viewBox="0 0 420 70" width="92%">
+              <line x1="10" y1="35" x2="410" y2="35" stroke="rgba(242,239,233,0.22)" stroke-width="1"/>
+              <circle cx="80" cy="35" r="5" fill="#8E887E"/><text x="80" y="58" text-anchor="middle" font-size="10" fill="#8E887E">Extraversion −.01</text>
+              <circle cx="170" cy="34" r="5" fill="#8E887E"/><text x="170" y="58" text-anchor="middle" font-size="10" fill="#8E887E">Neuroticism +.01</text>
+              <circle cx="265" cy="33" r="5" fill="#8E887E"/><text x="265" y="58" text-anchor="middle" font-size="10" fill="#8E887E">Self-Esteem +.03</text>
+              <circle cx="355" cy="24" r="6" fill="#D4AF6A"/><text x="355" y="58" text-anchor="middle" font-size="10" fill="#D4AF6A">Avoidant +.21</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- D · Scene 3 -->
+        <div class="frame-wrapper">
+          <div class="frame-caption"><span>Scene 03 · Shared Self</span><span>Visual: Overlapping Gold &amp; Sage Rings</span></div>
+          <div class="frame-16x9 opt-d" style="padding:34px 40px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:20px;">
+            <div>
+              <div style="font-size:11px;letter-spacing:0.16em;color:#7CA982;text-transform:uppercase;margin-bottom:10px;">WHAT PROTECTS</div>
+              <div class="cinema-serif" style="font-size:40px;line-height:1.05;margin-bottom:16px;">The bond <i style="color:#7CA982;">itself.</i></div>
+              <div style="display:flex;flex-direction:column;gap:7px;font-size:13px;color:#CFC9BE;">
+                <div style="display:flex;justify-content:space-between;"><span>Positive Illusions</span><strong style="color:#D4AF6A;">−0.99</strong></div>
+                <div style="display:flex;justify-content:space-between;"><span>Commitment</span><strong style="color:#7CA982;">−0.80</strong></div>
+                <div style="display:flex;justify-content:space-between;"><span>Love</span><strong style="color:#7CA982;">−0.77</strong></div>
+                <div style="display:flex;justify-content:space-between;color:#7C766C;"><span>Satisfaction</span><span>−0.52</span></div>
+              </div>
+            </div>
+            <svg viewBox="0 0 180 140" width="100%">
+              <circle cx="68" cy="70" r="46" fill="none" stroke="#7CA982" stroke-width="2"/>
+              <circle cx="112" cy="70" r="46" fill="none" stroke="#D4AF6A" stroke-width="2"/>
+              <text x="52" y="74" text-anchor="middle" font-size="11" fill="#F2EFE9">Self</text>
+              <text x="128" y="74" text-anchor="middle" font-size="11" fill="#F2EFE9">Other</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- D · Scene 4 -->
+        <div class="frame-wrapper">
+          <div class="frame-caption"><span>Scene 04 · Time Curve</span><span>Visual: Floating Minimal Slope</span></div>
+          <div class="frame-16x9 opt-d" style="padding:34px 40px;display:flex;flex-direction:column;justify-content:space-between;">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;">
+              <div class="cinema-serif" style="font-size:36px;">Time <i style="color:#7CA982;">stabilizes.</i></div>
+              <span style="font-size:11px;letter-spacing:0.12em;color:#D4AF6A;">R² = 0.59</span>
+            </div>
+            <svg viewBox="0 0 420 120" width="100%">
+              <polyline points="35,28 385,78" fill="none" stroke="#D66853" stroke-width="2.5"/>
+              <polyline points="35,44 385,96" fill="none" stroke="#7CA982" stroke-width="2.5"/>
+              <circle cx="35" cy="28" r="4.5" fill="#D66853"/><text x="35" y="18" font-size="11" fill="#D66853" font-weight="700">45.1%</text>
+              <circle cx="385" cy="96" r="4.5" fill="#7CA982"/><text x="356" y="114" font-size="11" fill="#7CA982" font-weight="700">25.9%</text>
+              <text x="35" y="114" font-size="10" fill="#8E887E">6 weeks together</text>
+              <text x="300" y="18" font-size="10" fill="#8E887E">3 years together</text>
+            </svg>
+            <div style="display:flex;gap:28px;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#CFC9BE;border-top:1px solid rgba(242,239,233,0.12);padding-top:12px;">
+              <span>Commitment</span><span>Shared Identity</span><span>Social Support</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         COMPARE ALL + TEXT DIET AUDIT
+    ================================================================== -->
+    <section id="compare" class="direction-panel">
+      <div class="section-heading"><span>Side-by-Side Art Direction Comparison</span><span>All Strictly ≤ 2 Fonts</span></div>
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Direction</th>
+            <th>Canvas &amp; Tone</th>
+            <th>2-Font Pair</th>
+            <th>Asset Style We'll Generate</th>
+            <th>Best For</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>A · Editorial Print (Vox)</strong></td>
+            <td>Warm cream paper (`#F6F2E9`), ink, vermilion &amp; forest green</td>
+            <td><strong>Instrument Serif</strong> + <strong>DM Sans</strong></td>
+            <td>Editorial ink &amp; cut-paper illustrations on cream + thin hairline charts</td>
+            <td>YouTube essays, psychology explainers, magazine polish</td>
+          </tr>
+          <tr>
+            <td><strong>B · Swiss Infographic (NYT)</strong></td>
+            <td>Crisp gallery white (`#FAFAFA`), jet black, cobalt &amp; signal red</td>
+            <td><strong>Inter Tight</strong> + <strong>IBM Plex Mono</strong></td>
+            <td>100-dot pictograms, diverging force charts, strict Swiss typography</td>
+            <td>Data journalism, academic clarity, LinkedIn/presentations</td>
+          </tr>
+          <tr>
+            <td><strong>C · Mid-Century Risograph</strong></td>
+            <td>Sandstone (`#F3EAD8`), terracotta, retro teal &amp; marigold</td>
+            <td><strong>Fraunces</strong> + <strong>Plus Jakarta Sans</strong></td>
+            <td>Playful flat risograph character &amp; object illustrations (glasses, couples, circles)</td>
+            <td>Viral Shorts/Reels, TED-Ed / Kurzgesagt warmth</td>
+          </tr>
+          <tr>
+            <td><strong>D · Warm Charcoal Cinema</strong></td>
+            <td>Matte warm charcoal (`#141311`), alabaster, champagne &amp; sage</td>
+            <td><strong>Playfair Display</strong> + <strong>Manrope</strong></td>
+            <td>Minimal sculpted rings, quiet monochrome line art, unboxed cinema frames</td>
+            <td>High-taste documentary aesthetic (dark mode without AI neon)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="text-audit">
+        <div class="audit-box before">
+          <h3>Before · Too Wordy ("AI Dashboard")</h3>
+          <div class="audit-item">
+            <strong>Scene 1:</strong>
+            "What Actually Predicts a Breakup? ~1 in 3 Couples Broke Up. 34% dissolved between Time 1 and follow-up (avg. 88 wks together · 145 wks tracked)"
+          </div>
+          <div class="audit-item">
+            <strong>Scene 3:</strong>
+            7 stacked bars + 3 full-sentence callout cards ("Seeing your partner slightly better than reality showed the largest protective link—though based on 5 studies…")
+          </div>
+          <div class="audit-item">
+            <strong>Scene 5:</strong>
+            Two boxed tables + 25-word methodology banner at the bottom.
+          </div>
+        </div>
+
+        <div class="audit-box after">
+          <h3>After · Visual-First Editorial Diet (−70% Words)</h3>
+          <div class="audit-item">
+            <strong>Scene 1:</strong>
+            Headline: <em>"Why couples break up."</em> + 3-couple pictogram showing 1 split + <code>34%</code> + crisp footer <code>137 studies · 37,761 people · 33 yrs</code>.
+          </div>
+          <div class="audit-item">
+            <strong>Scene 3:</strong>
+            Headline: <em>"The bond beats satisfaction."</em> + illustrated rose-colored glasses + animated Venn overlap + 5 clean unboxed bars. Zero prose boxes!
+          </div>
+          <div class="audit-item">
+            <strong>Scene 5:</strong>
+            Clean split canvas: giant visual signal icons for Women (<em>Closeness · Disclosure · Circle</em>) vs. Men (<em>Satisfaction · Ambivalence</em>). Voiceover explains the nuance!
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Populate Swiss 10x10 dot matrix (34 red, 66 dark)
+    const dotsG = document.getElementById('swiss-dots');
+    if (dotsG) {
+      let idx = 0;
+      for (let r = 0; r < 10; r++) {
+        for (let c = 0; c < 10; c++) {
+          const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          circle.setAttribute('cx', 14 + c * 17);
+          circle.setAttribute('cy', 14 + r * 17);
+          circle.setAttribute('r', 5.2);
+          circle.setAttribute('fill', idx < 34 ? '#DC2626' : '#18181B');
+          circle.setAttribute('opacity', idx < 34 ? '1' : '0.28');
+          dotsG.appendChild(circle);
+          idx++;
+        }
+      }
+    }
+
+    // Tab switching
+    const buttons = document.querySelectorAll('.tab-btn');
+    const panels = document.querySelectorAll('.direction-panel');
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        buttons.forEach((b) => b.classList.remove('active'));
+        panels.forEach((p) => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.target).classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>

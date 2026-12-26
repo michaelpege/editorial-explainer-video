@@ -1,0 +1,72 @@
+{
+  "script": "B-Counter-Intuitive-Hook",
+  "voice": "65%-am_fenrir-35%-am_puck",
+  "scenes": {
+    "b1_cold_open": {
+      "file": "audio/b1_cold_open.mp3",
+      "durationSec": 11.596,
+      "frames30": 348,
+      "phraseStartsSec": [
+        0.0,
+        2.84,
+        8.603
+      ]
+    },
+    "b2_surprise1": {
+      "file": "audio/b2_surprise1.mp3",
+      "durationSec": 11.268,
+      "frames30": 338,
+      "phraseStartsSec": [
+        0.0,
+        5.469
+      ]
+    },
+    "b3_surprise2": {
+      "file": "audio/b3_surprise2.mp3",
+      "durationSec": 9.28,
+      "frames30": 278,
+      "phraseStartsSec": [
+        0.0,
+        1.709,
+        5.754
+      ]
+    },
+    "b4_surprise3": {
+      "file": "audio/b4_surprise3.mp3",
+      "durationSec": 10.076,
+      "frames30": 302,
+      "phraseStartsSec": [
+        0.0,
+        2.922
+      ]
+    },
+    "b5_surprise4": {
+      "file": "audio/b5_surprise4.mp3",
+      "durationSec": 10.625,
+      "frames30": 319,
+      "phraseStartsSec": [
+        0.0,
+        1.491,
+        6.77
+      ]
+    },
+    "b6_leaver_twist": {
+      "file": "audio/b6_leaver_twist.mp3",
+      "durationSec": 8.931,
+      "frames30": 268,
+      "phraseStartsSec": [
+        0.0,
+        3.086
+      ]
+    },
+    "b7_closing": {
+      "file": "audio/b7_closing.mp3",
+      "durationSec": 11.055,
+      "frames30": 332,
+      "phraseStartsSec": [
+        0.0,
+        6.484
+      ]
+    }
+  }
+}

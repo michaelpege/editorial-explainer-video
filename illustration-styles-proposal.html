@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Graphical Illustration Art Style Proposals — 6 Studio Directions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600..700;1,9..144,600..700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #F3EAD8;
+      --paper-deep: #E8DCC5;
+      --paper-card: #FAF5EA;
+      --ink: #1E242B;
+      --muted: #5E6266;
+      --teal: #2A8C82;
+      --teal-deep: #1B6B63;
+      --coral: #E05A47;
+      --coral-deep: #C43E2B;
+      --gold: #E8A838;
+      --gold-deep: #C98512;
+      --line: rgba(30, 36, 43, 0.16);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--paper-deep);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      line-height: 1.5;
+      padding-bottom: 84px;
+    }
+
+    /* Sticky Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(243, 234, 216, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1.5px solid var(--line);
+      padding: 16px 36px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .brand-kicker {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--teal-deep);
+    }
+
+    .brand-title {
+      font-family: 'Fraunces', serif;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .pill-btn {
+      border: 1.5px solid rgba(30, 36, 43, 0.22);
+      background: var(--paper-card);
+      color: var(--ink);
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .pill-btn:hover { border-color: var(--ink); }
+    .pill-btn.active {
+      background: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
+    }
+
+    .motion-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-left: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(42, 140, 130, 0.14);
+      border: 1.5px solid var(--teal);
+      color: var(--teal-deep);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    main {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 32px 36px 0;
+    }
+
+    .intro-strip {
+      background: var(--paper-card);
+      border: 1.5px solid var(--line);
+      border-radius: 16px;
+      padding: 20px 26px;
+      margin-bottom: 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .intro-strip p {
+      font-size: 14.5px;
+      color: var(--muted);
+      max-width: 780px;
+    }
+
+    .intro-strip strong { color: var(--ink); }
+
+    /* Styles Grid */
+    .styles-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+    }
+
+    .style-card {
+      background: var(--paper-card);
+      border: 1.5px solid rgba(30, 36, 43, 0.2);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(30, 36, 43, 0.08);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-head {
+      padding: 20px 24px 16px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .style-num {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--coral-deep);
+      margin-bottom: 3px;
+    }
+
+    .style-name {
+      font-family: 'Fraunces', serif;
+      font-size: 25px;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .style-ref {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--teal-deep);
+      background: rgba(42, 140, 130, 0.12);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Specimen Stage (uses our exact locked Sandstone paper #F3EAD8!) */
+    .specimen-stage {
+      background-color: var(--paper);
+      background-image: radial-gradient(rgba(30, 36, 43, 0.07) 1px, transparent 0);
+      background-size: 18px 18px;
+      padding: 22px 18px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      align-items: center;
+    }
+
+    body.single-motif .specimen-stage {
+      grid-template-columns: 1fr;
+      padding: 26px 40px;
+    }
+
+    .motif-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .motif-cell svg {
+      width: 100%;
+      max-width: 190px;
+      height: auto;
+      overflow: visible;
+    }
+
+    body.single-motif .motif-cell svg {
+      max-width: 280px;
+    }
+
+    .motif-label {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+
+    .card-body {
+      padding: 18px 24px 22px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .card-desc {
+      font-size: 13.5px;
+      color: #3B4046;
+    }
+
+    .meta-tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: auto;
+      padding-top: 6px;
+    }
+
+    .meta-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    /* Optional Live Motion Preview Animations */
+    body.animate-on .anim-riso {
+      animation: risoJitter 0.42s steps(2, end) infinite;
+    }
+    body.animate-on .anim-float {
+      animation: gentleFloat 2.8s ease-in-out infinite;
+    }
+    body.animate-on .anim-tilt {
+      animation: paperTilt 2.4s steps(4, end) infinite;
+    }
+    body.animate-on .anim-spin {
+      transform-origin: 100px 90px;
+      animation: slowSpin 16s linear infinite;
+    }
+
+    @keyframes risoJitter {
+      0% { transform: translate(0px, 0px) rotate(0deg); }
+      50% { transform: translate(1.2px, -0.8px) rotate(0.4deg); }
+      100% { transform: translate(-0.8px, 1px) rotate(-0.3deg); }
+    }
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    @keyframes paperTilt {
+      0%, 100% { transform: rotate(-1.5deg); }
+      50% { transform: rotate(1.8deg); }
+    }
+    @keyframes slowSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @media (max-width: 980px) {
+      .styles-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body class="animate-on">
+  <!-- Shared SVG Filters for Authentic Analog Textures -->
+  <svg width="0" height="0" style="position:absolute;">
+    <defs>
+      <!-- Organic hand-drawn ink wobble (New Yorker Ink & Wash) -->
+      <filter id="ink-wobble" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.8" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+
+      <!-- Subtle risograph stipple grain -->
+      <filter id="riso-grain" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" result="grain" />
+        <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.18 0" in="grain" result="softGrain" />
+        <feComposite in="softGrain" in2="SourceGraphic" operator="atop" result="textured" />
+        <feBlend in="SourceGraphic" in2="textured" mode="multiply" />
+      </filter>
+
+      <!-- Tactile cut-paper drop shadow (TED-Ed Paper Cutout) -->
+      <filter id="paper-shadow" x="-15%" y="-15%" width="140%" height="140%">
+        <feDropShadow dx="4" dy="6" stdDeviation="3.2" flood-color="#1E242B" flood-opacity="0.22" />
+      </filter>
+
+      <!-- Linocut carved edge roughness -->
+      <filter id="lino-carve" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="turbulence" baseFrequency="0.09" numOctaves="2" result="n" />
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" />
+      </filter>
+
+      <!-- Halftone Dot Pattern for Risograph & Bauhaus Shading -->
+      <pattern id="halftone-teal" width="6" height="6" patternUnits="userSpaceOnUse">
+        <circle cx="2" cy="2" r="1.4" fill="#1B6B63" opacity="0.55" />
+      </pattern>
+      <pattern id="halftone-coral" width="6" height="6" patternUnits="userSpaceOnUse">
+        <circle cx="2" cy="2" r="1.4" fill="#C43E2B" opacity="0.5" />
+      </pattern>
+      <pattern id="woodcut-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+        <line x1="0" y1="0" x2="0" y2="7" stroke="#F3EAD8" stroke-width="2" />
+      </pattern>
+    </defs>
+  </svg>
+
+  <header>
+    <div>
+      <div class="brand-kicker">Illustration Art Direction · Locked Palette (#F3EAD8 Sandstone) &amp; Voice [5]</div>
+      <div class="brand-title">6 Studio Illustration Styles — Live Side-by-Side Comparison</div>
+    </div>
+
+    <div class="controls">
+      <button class="pill-btn active" data-motif="all">All 3 Motifs</button>
+      <button class="pill-btn" data-motif="couple">Compare: Couple</button>
+      <button class="pill-btn" data-motif="glasses">Compare: Rose Glasses</button>
+      <button class="pill-btn" data-motif="circle">Compare: Social Circle</button>
+      <button class="motion-toggle" id="motionBtn">● Motion Feel: ON</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro-strip">
+      <p>
+        Every style below renders the <strong>exact same 3 visual metaphors</strong> from <em>Predicting Nonmarital Relationship Dissolution</em> on our locked <strong>Sandstone paper palette</strong> so you can compare illustration craftsmanship directly—completely free of generic AI vector clichés.
+      </p>
+      <div style="font-size:12.5px;font-weight:800;color:var(--teal-deep);">
+        Click motif filters above to zoom &amp; compare 1-to-1 ↑
+      </div>
+    </section>
+
+    <section class="styles-grid">
+      <!-- ===============================================================
+           STYLE 1: TRUE RISOGRAPH OVERPRINT
+      ================================================================ -->
+      <article class="style-card">
+        <div class="card-head">
+          <div>
+            <div class="style-num">Style 01 · Print Duplicator</div>
+            <div class="style-name">True Risograph Overprint</div>
+          </div>
+          <span class="style-ref">Indie Zine · Headspace</span>
+        </div>
+
+        <div class="specimen-stage">
+          <!-- Couple -->
+          <div class="motif-cell" data-m="couple">
+            <svg viewBox="0 0 200 180" class="anim-riso">
+              <!-- Misregistered Marigold halo -->
+              <circle cx="104" cy="88" r="64" fill="#E8A838" opacity="0.32" />
+              <!-- Left figure: offset ink + halftone -->
+              <g style="mix-blend-mode:multiply;">
+                <circle cx="64" cy="64" r="22" fill="#2A8C82" opacity="0.88" />
+                <circle cx="68" cy="67" r="22" fill="url(#halftone-teal)" />
+                <path d="M30,148 C30,100 98,100 98,148 Z" fill="#2A8C82" opacity="0.88" />
+                <path d="M35,151 C35,103 103,103 103,151 Z" fill="#E8A838" opacity="0.35" />
+              </g>
+              <!-- Right figure: terracotta overprint (overlaps teal into warm deep brown!) -->
+              <g style="mix-blend-mode:multiply;">
+                <circle cx="136" cy="64" r="22" fill="#E05A47" opacity="0.85" />
+                <circle cx="132" cy="67" r="22" fill="url(#halftone-coral)" />
+                <path d="M102,148 C102,100 170,100 170,148 Z" fill="#E05A47" opacity="0.85" />
+              </g>
+              <!-- Overprinted heart -->
+              <path d="M100,44 C100,32 82,30 82,42 C82,54 100,66 100,66 C100,66 118,54 118,42 C118,30 100,32 100,44 Z" fill="#E05A47" style="mix-blend-mode:multiply;" />
+              <path d="M103,47 C103,35 85,33 85,45 C85,57 103,69 103,69 C103,69 121,57 121,45 C121,33 103,35 103,47 Z" fill="#E8A838" opacity="0.55" style="mix-blend-mode:multiply;" />
+            </svg>
+            <span class="motif-label">Couple</span>
+          </div>
+
+          <!-- Rose Glasses -->
+          <div class="motif-cell" data-m="glasses">
+            <svg viewBox="0 0 200 180" class="anim-riso">
+              <circle cx="62" cy="94" r="36" fill="#E05A47" opacity="0.6" style="mix-blend-mode:multiply;" />
+              <circle cx="142" cy="94" r="36" fill="#E05A47" opacity="0.6" style="mix-blend-mode:multiply;" />
+              <circle cx="58" cy="90" r="36" fill="none" stroke="#1E242B" stroke-width="5" />
+              <circle cx="138" cy="90" r="36" fill="none" stroke="#1E242B" stroke-width="5" />
+              <circle cx="62" cy="94" r="32" fill="url(#halftone-coral)" />
+              <circle cx="142" cy="94" r="32" fill="url(#halftone-coral)" />
+              <path d="M94,88 Q98,74 102,88" fill="none" stroke="#1E242B" stroke-width="5" />
+              <circle cx="54" cy="76" r="10" fill="#E8A838" opacity="0.65" style="mix-blend-mode:multiply;" />
+              <circle cx="134" cy="76" r="10" fill="#E8A838" opacity="0.65" style="mix-blend-mode:multiply;" />
+            </svg>
+            <span class="motif-label">Rose Glasses</span>
+          </div>
+
+          <!-- Social Circle -->
+          <div class="motif-cell" data-m="circle">
+            <svg viewBox="0 0 200 180" class="anim-riso">
+              <circle cx="100" cy="90" r="62" fill="none" stroke="#2A8C82" stroke-width="2" stroke-dasharray="4 5" />
+              <g style="mix-blend-mode:multiply;">
+                <circle cx="100" cy="28" r="14" fill="#E8A838" /><circle cx="103" cy="30" r="14" fill="url(#halftone-teal)" />
+                <circle cx="154" cy="59" r="14" fill="#2A8C82" />
+                <circle cx="154" cy="121" r="14" fill="#E05A47" />
+                <circle cx="100" cy="152" r="14" fill="#E8A838" />
+                <circle cx="46" cy="121" r="14" fill="#2A8C82" />
+                <circle cx="46" cy="59" r="14" fill="#E05A47" />
+              </g>
+              <circle cx="92" cy="90" r="22" fill="#2A8C82" opacity="0.82" style="mix-blend-mode:multiply;" />
+              <circle cx="110" cy="90" r="22" fill="#E05A47" opacity="0.82" style="mix-blend-mode:multiply;" />
+            </svg>
+            <span class="motif-label">Social Circle</span>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <p class="card-desc">
+            Translucent spot-color plates intentionally shifted 3–4px with <code>multiply</code> overprinting and halftone dot grain. Overlapping inks naturally create rich third tones—authentic printmaking warmth with zero stiff black outlines.
+          </p>
+          <div class="meta-tags">
+            <span class="meta-tag">Overprint Multiply Ink</span>
+            <span class="meta-tag">Halftone Stipple</span>
+            <span class="meta-tag">12fps Print Jitter Motion</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- ===============================================================
+           STYLE 2: EDITORIAL INK & WASH (THE NEW YORKER)
+      ================================================================ -->
+      <article class="style-card">
+        <div class="card-head">
+          <div>
+            <div class="style-num">Style 02 · Hand-Drawn Analog</div>
+            <div class="style-name">Editorial Ink &amp; Wash</div>
+          </div>
+          <span class="style-ref">The New Yorker · NYT</span>
+        </div>
+
+        <div class="specimen-stage">
+          <!-- Couple -->
+          <div class="motif-cell" data-m="couple">
+            <svg viewBox="0 0 200 180" filter="url(#ink-wobble)" class="anim-float">
+              <!-- Loose gouache wash bleeds outside ink lines -->
+              <ellipse cx="66" cy="112" rx="34" ry="38" fill="#2A8C82" opacity="0.34" />
+              <ellipse cx="136" cy="112" rx="34" ry="38" fill="#E05A47" opacity="0.32" />
+              <circle cx="100" cy="48" r="20" fill="#E8A838" opacity="0.4" />
+              <!-- Expressive ink linework -->
+              <path d="M52,66 C52,46 80,46 80,66 C80,82 70,88 66,88 C58,88 52,80 52,66 Z" fill="none" stroke="#1E242B" stroke-width="3" stroke-linecap="round" />
+              <path d="M34,152 C36,112 52,96 68,96 C84,96 96,114 96,152" fill="none" stroke="#1E242B" stroke-width="3" stroke-linecap="round" />
+              <path d="M62,64 Q66,68 70,64" fill="none" stroke="#1E242B" stroke-width="2" />
+              <!-- Partner 2 -->
+              <path d="M120,66 C120,46 148,46 148,66 C148,80 142,88 134,88 C126,88 120,82 120,66 Z" fill="none" stroke="#1E242B" stroke-width="3" stroke-linecap="round" />
+              <path d="M104,152 C104,114 118,96 134,96 C150,96 164,112 166,152" fill="none" stroke="#1E242B" stroke-width="3" stroke-linecap="round" />
+              <!-- Sketchy heart -->
+              <path d="M100,45 C96,35 84,38 87,47 C90,55 100,62 100,62 C100,62 110,55 113,47 C116,38 104,35 100,45 Z" fill="none" stroke="#C43E2B" stroke-width="2.8" stroke-linecap="round" />
+            </svg>
+            <span class="motif-label">Couple</span>
+          </div>
+
+          <!-- Rose Glasses -->
+          <div class="motif-cell" data-m="glasses">
+            <svg viewBox="0 0 200 180" filter="url(#ink-wobble)" class="anim-float">
+              <ellipse cx="62" cy="96" rx="34" ry="30" fill="#E05A47" opacity="0.34" />
+              <ellipse cx="142" cy="94" rx="34" ry="30" fill="#E05A47" opacity="0.34" />
+              <circle cx="60" cy="92" r="32" fill="none" stroke="#1E242B" stroke-width="3.2" />
+              <circle cx="140" cy="92" r="32" fill="none" stroke="#1E242B" stroke-width="3.2" />
+              <path d="M92,90 Q100,76 108,90" fill="none" stroke="#1E242B" stroke-width="3.2" stroke-linecap="round" />
+              <path d="M18,86 L28,90 M172,90 L182,86" stroke="#1E242B" stroke-width="3" stroke-linecap="round" />
+              <!-- Cross-hatch gleam -->
+              <path d="M44,82 L54,72 M48,88 L60,76 M124,82 L134,72 M128,88 L140,76" stroke="#1E242B" stroke-width="1.8" opacity="0.55" />
+            </svg>
+            <span class="motif-label">Rose Glasses</span>
+          </div>
+
+          <!-- Social Circle -->
+          <div class="motif-cell" data-m="circle">
+            <svg viewBox="0 0 200 180" filter="url(#ink-wobble)" class="anim-float">
+              <circle cx="100" cy="90" r="62" fill="none" stroke="#1E242B" stroke-width="1.6" stroke-dasharray="6 5" opacity="0.6" />
+              <circle cx="100" cy="90" r="32" fill="#E8A838" opacity="0.28" />
+              <circle cx="100" cy="28" r="14" fill="#2A8C82" opacity="0.35" stroke="#1E242B" stroke-width="2.4" />
+              <circle cx="154" cy="59" r="14" fill="#E8A838" opacity="0.4" stroke="#1E242B" stroke-width="2.4" />
+              <circle cx="154" cy="121" r="14" fill="#E05A47" opacity="0.35" stroke="#1E242B" stroke-width="2.4" />
+              <circle cx="100" cy="152" r="14" fill="#2A8C82" opacity="0.35" stroke="#1E242B" stroke-width="2.4" />
+              <circle cx="46" cy="121" r="14" fill="#E8A838" opacity="0.4" stroke="#1E242B" stroke-width="2.4" />
+              <circle cx="46" cy="59" r="14" fill="#E05A47" opacity="0.35" stroke="#1E242B" stroke-width="2.4" />
+              <path d="M88,90 A12,12 0 1,1 112,90" fill="none" stroke="#1E242B" stroke-width="2.8" />
+              <circle cx="92" cy="84" r="6" fill="none" stroke="#1E242B" stroke-width="2.4" />
+              <circle cx="108" cy="84" r="6" fill="none" stroke="#1E242B" stroke-width="2.4" />
+            </svg>
+            <span class="motif-label">Social Circle</span>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <p class="card-desc">
+            Organic hand-inked pen contours with loose gouache/watercolor washes that slightly bleed past the lines. Immediately feels intelligent, human, and literary—the polar opposite of sterile AI polish.
+          </p>
+          <div class="meta-tags">
+            <span class="meta-tag">Hand-Inked Line Boil</span>
+            <span class="meta-tag">Loose Watercolor Wash</span>
+            <span class="meta-tag">Path Draw-On Motion</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- ===============================================================
+           STYLE 3: LIGNE CLAIRE (FRANCO-BELGIAN EDITORIAL COMIC)
+      ================================================================ -->
+      <article class="style-card">
+        <div class="card-head">
+          <div>
+            <div class="style-num">Style 03 · Crisp Character Art</div>
+            <div class="style-name">Modern Ligne Claire</div>
+          </div>
+          <span class="style-ref">Monocle · Oddfellows</span>
+        </div>
+
+        <div class="specimen-stage">
+          <!-- Couple (real expressive characters!) -->
+          <div class="motif-cell" data-m="couple">
+            <svg viewBox="0 0 200 180" class="anim-float">
+              <!-- Ground pill shadow -->
+              <ellipse cx="100" cy="154" rx="74" ry="8" fill="#1E242B" opacity="0.12" />
+              <!-- Left character (sweater, hair, expressive face) -->
+              <path d="M36,152 L42,108 Q64,96 86,108 L92,152 Z" fill="#2A8C82" stroke="#1E242B" stroke-width="2.6" stroke-linejoin="round" />
+              <path d="M56,101 L64,114 L72,101" fill="#FAF5EA" stroke="#1E242B" stroke-width="2.2" />
+              <circle cx="64" cy="70" r="22" fill="#F6D5B0" stroke="#1E242B" stroke-width="2.6" />
+              <!-- Hair -->
+              <path d="M42,68 C42,46 86,44 86,66 C78,56 54,56 42,68 Z" fill="#1E242B" stroke="#1E242B" stroke-width="2" />
+              <circle cx="71" cy="70" r="2.2" fill="#1E242B" />
+              <path d="M68,79 Q74,82 78,78" fill="none" stroke="#1E242B" stroke-width="2" stroke-linecap="round" />
+              <!-- Right character -->
+              <path d="M108,152 L114,108 Q136,96 158,108 L164,152 Z" fill="#E05A47" stroke="#1E242B" stroke-width="2.6" stroke-linejoin="round" />
+              <path d="M114,68 C114,44 162,46 162,76 C162,92 156,100 150,104 L120,104 C114,98 114,84 114,68 Z" fill="#1E242B" />
+              <circle cx="136" cy="72" r="21" fill="#F2C6A0" stroke="#1E242B" stroke-width="2.6" />
+              <circle cx="129" cy="72" r="2.2" fill="#1E242B" />
+              <path d="M122,80 Q127,83 132,79" fill="none" stroke="#1E242B" stroke-width="2" stroke-linecap="round" />
+              <!-- Crisp speech-heart -->
+              <path d="M100,40 C100,31 86,29 86,39 C86,49 100,58 100,58 C100,58 114,49 114,39 C114,29 100,31 100,40 Z" fill="#E8A838" stroke="#1E242B" stroke-width="2.4" />
+            </svg>
+            <span class="motif-label">Couple</span>
+          </div>
+
+          <!-- Rose Glasses -->
+          <div class="motif-cell" data-m="glasses">
+            <svg viewBox="0 0 200 180" class="anim-float">
+              <ellipse cx="100" cy="142" rx="68" ry="7" fill="#1E242B" opacity="0.12" />
+              <path d="M24,84 L48,70" stroke="#1E242B" stroke-width="3" stroke-linecap="round" />
+              <path d="M176,84 L152,70" stroke="#1E242B" stroke-width="3" stroke-linecap="round" />
+              <circle cx="62" cy="96" r="32" fill="#E05A47" fill-opacity="0.45" stroke="#1E242B" stroke-width="3" />
+              <circle cx="138" cy="96" r="32" fill="#E05A47" fill-opacity="0.45" stroke="#1E242B" stroke-width="3" />
+              <circle cx="62" cy="96" r="26" fill="none" stroke="#FAF5EA" stroke-width="2" opacity="0.65" />
+              <circle cx="138" cy="96" r="26" fill="none" stroke="#FAF5EA" stroke-width="2" opacity="0.65" />
+              <path d="M94,94 Q100,82 106,94" fill="none" stroke="#1E242B" stroke-width="3" />
+              <polygon points="48,80 58,80 44,104 38,98" fill="#FAF5EA" opacity="0.6" />
+              <polygon points="124,80 134,80 120,104 114,98" fill="#FAF5EA" opacity="0.6" />
+            </svg>
+            <span class="motif-label">Rose Glasses</span>
+          </div>
+
+          <!-- Social Circle -->
+          <div class="motif-cell" data-m="circle">
+            <svg viewBox="0 0 200 180" class="anim-float">
+              <circle cx="100" cy="90" r="62" fill="#FAF5EA" stroke="#1E242B" stroke-width="2.4" />
+              <circle cx="100" cy="90" r="30" fill="#E8A838" fill-opacity="0.3" stroke="#1E242B" stroke-width="2.4" />
+              <!-- 6 crisp portrait badges -->
+              <g stroke="#1E242B" stroke-width="2.2">
+                <circle cx="100" cy="28" r="14" fill="#2A8C82" /><circle cx="100" cy="25" r="5" fill="#F6D5B0" />
+                <circle cx="154" cy="59" r="14" fill="#E8A838" /><circle cx="154" cy="56" r="5" fill="#F6D5B0" />
+                <circle cx="154" cy="121" r="14" fill="#E05A47" /><circle cx="154" cy="118" r="5" fill="#F6D5B0" />
+                <circle cx="100" cy="152" r="14" fill="#2A8C82" /><circle cx="100" cy="149" r="5" fill="#F6D5B0" />
+                <circle cx="46" cy="121" r="14" fill="#E8A838" /><circle cx="46" cy="118" r="5" fill="#F6D5B0" />
+                <circle cx="46" cy="59" r="14" fill="#E05A47" /><circle cx="46" cy="56" r="5" fill="#F6D5B0" />
+                <!-- Couple center -->
+                <circle cx="91" cy="87" r="9" fill="#F6D5B0" /><circle cx="109" cy="87" r="9" fill="#F2C6A0" />
+              </g>
+            </svg>
+            <span class="motif-label">Social Circle</span>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <p class="card-desc">
+            Equal-weight crisp dark outlines, flat clean colors, and relatable human characters with faces, hair, and sweaters (instead of faceless geometric blobs). Iconic <em>Monocle</em> / European comic book readability.
+          </p>
+          <div class="meta-tags">
+            <span class="meta-tag">Expressive Characters</span>
+            <span class="meta-tag">Uniform Ink Outlines</span>
+            <span class="meta-tag">Crisp 2D Rig Motion</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- ===============================================================
+           STYLE 4: TACTILE PAPER CUT-OUT & COLLAGE (TED-ED / VOX)
+      ================================================================ -->
+      <article class="style-card">
+        <div class="card-head">
+          <div>
+            <div class="style-num">Style 04 · Layered Cardstock</div>
+            <div class="style-name">Tactile Paper Cut-Out</div>
+          </div>
+          <span class="style-ref">TED-Ed · Vox Collage</span>
+        </div>
+
+        <div class="specimen-stage">
+          <!-- Couple -->
+          <div class="motif-cell" data-m="couple">
+            <svg viewBox="0 0 200 180" class="anim-tilt">
+              <!-- Torn paper backing card -->
+              <polygon points="22,26 178,20 182,158 18,162" fill="#FAF5EA" filter="url(#paper-shadow)" />
+              <!-- Masking tape accent -->
+              <rect x="74" y="10" width="52" height="16" rx="2" fill="#E8A838" opacity="0.72" transform="rotate(-3 100 18)" />
+              <!-- Layered cardstock figures with physical shadows -->
+              <g filter="url(#paper-shadow)">
+                <polygon points="36,150 48,104 88,104 98,150" fill="#2A8C82" />
+                <circle cx="68" cy="72" r="21" fill="#1B6B63" />
+              </g>
+              <g filter="url(#paper-shadow)">
+                <polygon points="102,150 112,104 152,104 164,150" fill="#E05A47" />
+                <circle cx="132" cy="72" r="21" fill="#C43E2B" />
+              </g>
+              <path d="M100,52 C100,40 84,38 84,49 C84,60 100,70 100,70 C100,70 116,60 116,49 C116,38 100,40 100,52 Z" fill="#E8A838" filter="url(#paper-shadow)" />
+            </svg>
+            <span class="motif-label">Couple</span>
+          </div>
+
+          <!-- Rose Glasses -->
+          <div class="motif-cell" data-m="glasses">
+            <svg viewBox="0 0 200 180" class="anim-tilt">
+              <polygon points="16,42 184,36 188,144 14,148" fill="#E8A838" opacity="0.28" filter="url(#paper-shadow)" />
+              <g filter="url(#paper-shadow)">
+                <path d="M22,90 L178,90" stroke="#1E242B" stroke-width="10" stroke-linecap="round" />
+                <circle cx="62" cy="92" r="35" fill="#1E242B" />
+                <circle cx="138" cy="92" r="35" fill="#1E242B" />
+                <circle cx="62" cy="92" r="27" fill="#E05A47" />
+                <circle cx="138" cy="92" r="27" fill="#E05A47" />
+                <!-- Cut paper highlight crescent -->
+                <path d="M46,82 A20,20 0 0,1 70,74" fill="none" stroke="#FAF5EA" stroke-width="5" stroke-linecap="round" />
+                <path d="M122,82 A20,20 0 0,1 146,74" fill="none" stroke="#FAF5EA" stroke-width="5" stroke-linecap="round" />
+              </g>
+            </svg>
+            <span class="motif-label">Rose Glasses</span>
+          </div>
+
+          <!-- Social Circle -->
+          <div class="motif-cell" data-m="circle">
+            <svg viewBox="0 0 200 180" class="anim-tilt">
+              <circle cx="100" cy="90" r="66" fill="#FAF5EA" filter="url(#paper-shadow)" />
+              <g filter="url(#paper-shadow)">
+                <circle cx="100" cy="28" r="14" fill="#2A8C82" />
+                <circle cx="154" cy="59" r="14" fill="#E8A838" />
+                <circle cx="154" cy="121" r="14" fill="#E05A47" />
+                <circle cx="100" cy="152" r="14" fill="#2A8C82" />
+                <circle cx="46" cy="121" r="14" fill="#E8A838" />
+                <circle cx="46" cy="59" r="14" fill="#E05A47" />
+              </g>
+              <circle cx="100" cy="90" r="30" fill="#1E242B" filter="url(#paper-shadow)" />
+              <circle cx="91" cy="90" r="10" fill="#2A8C82" />
+              <circle cx="109" cy="90" r="10" fill="#E05A47" />
+            </svg>
+            <span class="motif-label">Social Circle</span>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <p class="card-desc">
+            Physical stacked cardstock shapes with soft offset paper shadows, scissor-cut angles, and editorial masking-tape accents. Feels like an interactive Vox/TED-Ed stop-motion desk come alive.
+          </p>
+          <div class="meta-tags">
+            <span class="meta-tag">Layered Cast Shadows</span>
+            <span class="meta-tag">Cut Cardstock Edges</span>
+            <span class="meta-tag">Stop-Motion Tilt</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- ===============================================================
+           STYLE 5: WOODCUT / LINOCUT RELIEF PRINT
+      ================================================================ -->
+      <article class="style-card">
+        <div class="card-head">
+          <div>
+            <div class="style-num">Style 05 · Artisanal Relief Stamp</div>
+            <div class="style-name">Woodcut / Linocut Print</div>
+          </div>
+          <span class="style-ref">Aeon · Book Editorial</span>
+        </div>
+
+        <div class="specimen-stage">
+          <!-- Couple -->
+          <div class="motif-cell" data-m="couple">
+            <svg viewBox="0 0 200 180" filter="url(#lino-carve)">
+              <rect x="20" y="18" width="160" height="144" rx="8" fill="#1E242B" />
+              <!-- Carved negative-space rays -->
+              <g stroke="#F3EAD8" stroke-width="2.2" stroke-linecap="round" opacity="0.55">
+                <line x1="100" y1="24" x2="100" y2="34" /><line x1="78" y1="30" x2="84" y2="38" />
+                <line x1="122" y1="30" x2="116" y2="38" /><line x1="62" y1="44" x2="72" y2="48" />
+                <line x1="138" y1="44" x2="128" y2="48" />
+              </g>
+              <!-- Carved cream figures with selective spot ink -->
+              <circle cx="68" cy="78" r="18" fill="#F3EAD8" />
+              <path d="M36,154 C36,108 100,108 100,154 Z" fill="#2A8C82" />
+              <path d="M36,154 C36,108 100,108 100,154 Z" fill="url(#woodcut-hatch)" opacity="0.45" />
+              <circle cx="132" cy="78" r="18" fill="#F3EAD8" />
+              <path d="M100,154 C100,108 164,108 164,154 Z" fill="#E05A47" />
+              <path d="M100,154 C100,108 164,108 164,154 Z" fill="url(#woodcut-hatch)" opacity="0.45" />
+              <path d="M100,52 C100,42 86,40 86,50 C86,60 100,68 100,68 C100,68 114,60 114,50 C114,40 100,42 100,52 Z" fill="#E8A838" />
+            </svg>
+            <span class="motif-label">Couple</span>
+          </div>
+
+          <!-- Rose Glasses -->
+          <div class="motif-cell" data-m="glasses">
+            <svg viewBox="0 0 200 180" filter="url(#lino-carve)">
+              <rect x="20" y="34" width="160" height="112" rx="8" fill="#1E242B" />
+              <circle cx="66" cy="90" r="30" fill="#E05A47" stroke="#F3EAD8" stroke-width="5" />
+              <circle cx="134" cy="90" r="30" fill="#E05A47" stroke="#F3EAD8" stroke-width="5" />
+              <circle cx="66" cy="90" r="24" fill="url(#woodcut-hatch)" opacity="0.35" />
+              <circle cx="134" cy="90" r="24" fill="url(#woodcut-hatch)" opacity="0.35" />
+              <path d="M96,88 Q100,78 104,88" fill="none" stroke="#F3EAD8" stroke-width="5" />
+            </svg>
+            <span class="motif-label">Rose Glasses</span>
+          </div>
+
+          <!-- Social Circle -->
+          <div class="motif-cell" data-m="circle">
+            <svg viewBox="0 0 200 180" filter="url(#lino-carve)">
+              <circle cx="100" cy="90" r="74" fill="#1E242B" />
+              <circle cx="100" cy="90" r="56" fill="none" stroke="#F3EAD8" stroke-width="2" stroke-dasharray="4 5" />
+              <circle cx="100" cy="34" r="11" fill="#E8A838" />
+              <circle cx="148" cy="62" r="11" fill="#2A8C82" />
+              <circle cx="148" cy="118" r="11" fill="#E05A47" />
+              <circle cx="100" cy="146" r="11" fill="#E8A838" />
+              <circle cx="52" cy="118" r="11" fill="#2A8C82" />
+              <circle cx="52" cy="62" r="11" fill="#E05A47" />
+              <circle cx="100" cy="90" r="24" fill="#F3EAD8" />
+              <circle cx="92" cy="90" r="7" fill="#1E242B" />
+              <circle cx="108" cy="90" r="7" fill="#E05A47" />
+            </svg>
+            <span class="motif-label">Social Circle</span>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <p class="card-desc">
+            Bold carved black ink blocks with crisp cream negative-space gouges and rhythmic hatch marks. Dramatic high-contrast prestige—unmistakably handcrafted and impossible to mistake for generic software graphics.
+          </p>
+          <div class="meta-tags">
+            <span class="meta-tag">Carved Ink Silhouettes</span>
+            <span class="meta-tag">Linocut Hatching</span>
+            <span class="meta-tag">Stamp Press Motion</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- ===============================================================
+           STYLE 6: BAUHAUS FLUID GEOMETRY (BUCK x KURZGESAGT)
+      ================================================================ -->
+      <article class="style-card">
+        <div class="card-head">
+          <div>
+            <div class="style-num">Style 06 · Conceptual Morphing</div>
+            <div class="style-name">Bauhaus Fluid Geometry</div>
+          </div>
+          <span class="style-ref">Buck · Giant Ant</span>
+        </div>
+
+        <div class="specimen-stage">
+          <!-- Couple (clever geometric visual pun) -->
+          <div class="motif-cell" data-m="couple">
+            <svg viewBox="0 0 200 180" class="anim-float">
+              <!-- Pure quarter-arcs & circles forming two embracing silhouettes -->
+              <path d="M32,150 A68,68 0 0,1 100,82 L100,150 Z" fill="#2A8C82" />
+              <path d="M168,150 A68,68 0 0,0 100,82 L100,150 Z" fill="#E05A47" />
+              <circle cx="68" cy="58" r="22" fill="#1E242B" />
+              <circle cx="132" cy="58" r="22" fill="#E8A838" />
+              <!-- Clever center geometric eye/overlap -->
+              <path d="M100,82 A28,28 0 0,1 100,138 A28,28 0 0,1 100,82 Z" fill="#FAF5EA" />
+              <circle cx="100" cy="110" r="10" fill="#1E242B" />
+            </svg>
+            <span class="motif-label">Couple</span>
+          </div>
+
+          <!-- Rose Glasses (Bauhaus circles + bars) -->
+          <div class="motif-cell" data-m="glasses">
+            <svg viewBox="0 0 200 180" class="anim-float">
+              <rect x="26" y="42" width="148" height="96" rx="48" fill="#1E242B" />
+              <circle cx="66" cy="90" r="32" fill="#E05A47" />
+              <circle cx="134" cy="90" r="32" fill="#E8A838" />
+              <!-- Half-circle reflections -->
+              <path d="M66,58 A32,32 0 0,1 98,90 L66,90 Z" fill="#FAF5EA" opacity="0.35" />
+              <path d="M134,58 A32,32 0 0,1 166,90 L134,90 Z" fill="#FAF5EA" opacity="0.35" />
+              <circle cx="100" cy="90" r="7" fill="#FAF5EA" />
+            </svg>
+            <span class="motif-label">Rose Glasses</span>
+          </div>
+
+          <!-- Social Circle (Kinetic geometric mandala) -->
+          <div class="motif-cell" data-m="circle">
+            <svg viewBox="0 0 200 180">
+              <g class="anim-spin">
+                <circle cx="100" cy="90" r="64" fill="none" stroke="#1E242B" stroke-width="2" />
+                <polygon points="100,26 155,58 155,122 100,154 45,122 45,58" fill="none" stroke="#2A8C82" stroke-width="2" opacity="0.6" />
+                <circle cx="100" cy="26" r="11" fill="#1E242B" />
+                <rect x="145" y="48" width="20" height="20" fill="#E8A838" />
+                <circle cx="155" cy="122" r="11" fill="#E05A47" />
+                <rect x="90" y="144" width="20" height="20" fill="#2A8C82" />
+                <circle cx="45" cy="122" r="11" fill="#1E242B" />
+                <rect x="35" y="48" width="20" height="20" fill="#E8A838" />
+              </g>
+              <path d="M74,90 A26,26 0 0,1 126,90 Z" fill="#2A8C82" />
+              <path d="M74,90 A26,26 0 0,0 126,90 Z" fill="#E05A47" />
+            </svg>
+            <span class="motif-label">Social Circle</span>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <p class="card-desc">
+            Pure geometric visual puns—quarter-arcs, clean circles, and architectural symmetry that effortlessly morph directly into bar charts and Venn diagrams during transitions. Ultra-sharp, modern design-studio aesthetic.
+          </p>
+          <div class="meta-tags">
+            <span class="meta-tag">Visual Metaphor Puns</span>
+            <span class="meta-tag">Chart-Morph Ready</span>
+            <span class="meta-tag">4K Razor-Sharp SVG</span>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    const buttons = document.querySelectorAll('.pill-btn');
+    const cells = document.querySelectorAll('.motif-cell');
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        buttons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const target = btn.dataset.motif;
+        document.body.classList.toggle('single-motif', target !== 'all');
+        cells.forEach((cell) => {
+          cell.style.display = target === 'all' || cell.dataset.m === target ? 'flex' : 'none';
+        });
+      });
+    });
+
+    const motionBtn = document.getElementById('motionBtn');
+    motionBtn.addEventListener('click', () => {
+      const on = document.body.classList.toggle('animate-on');
+      motionBtn.textContent = on ? '● Motion Feel: ON' : '○ Motion Feel: OFF';
+    });
+  </script>
+</body>
+</html>
